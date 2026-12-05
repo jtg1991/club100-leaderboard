@@ -1,0 +1,16 @@
+{
+  "event": "London 2026",
+  "date": "2026-12-02",
+  "end": "2026-12-06T23:59:00Z",
+  "entries": [
+    {"n": "Christianne Reilly", "d": "Solo Women", "t": "2026-12-02T16:40", "id": "LR3MS4JI5E43F2"},
+    {"n": "Gareth Hambleton & Joshua Gallagher", "d": "Doubles Men", "t": "2026-12-03T11:30", "id": "LR3MS4JI5DE80D"},
+    {"n": "Emily Silver & Ben Rowland", "d": "Mixed Doubles", "t": "2026-12-05T16:50", "id": "LR3MS4JI5E1A4E"},
+    {"n": "Debbie Slack & Sam Renouf", "d": "Doubles Women", "t": "2026-12-06T08:50", "id": "LR3MS4JI5E2A17"},
+    {"n": "Kay Bowyer & Michelle Anstey", "d": "Doubles Women", "t": "2026-12-06T10:10", "id": "LR3MS4JI5DDA1E"},
+    {"n": "Sarah Weston", "d": "Solo Women", "t": "2026-12-06T12:50", "id": "LR3MS4JI5E39CA"},
+    {"n": "Holly Lane", "d": "Solo Women", "t": "2026-12-06T14:00", "id": "LR3MS4JI5E3A75"},
+    {"n": "Joshua Gallagher & Ralph Tait", "d": "Doubles Men", "t": "2026-12-06T17:20", "id": "LR3MS4JI5E182C"},
+    {"n": "Darryl Stone & Graham Smith", "d": "Doubles Men", "t": "2026-12-06T19:30", "id": "LR3MS4JI5E44FF"}
+  ]
+}
