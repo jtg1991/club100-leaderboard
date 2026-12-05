@@ -11,6 +11,10 @@ on:
         description: "Check every entry, even ones that have not started"
         type: boolean
         default: false
+      selftest:
+        description: "Self-test: read a known finished race to prove hyresult can be read"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -49,6 +53,10 @@ jobs:
         run: |
           pip install playwright==1.48.0
           python -m playwright install --with-deps chromium
+
+      - name: Self-test
+        if: github.event_name == 'workflow_dispatch' && inputs.selftest
+        run: python scripts/update.py --selftest
 
       - name: Fetch new results
         if: steps.window.outputs.live == 'true' || github.event_name == 'workflow_dispatch'

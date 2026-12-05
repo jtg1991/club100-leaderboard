@@ -50,11 +50,34 @@ def parse_splits(text):
     return {"time": hms(total), "runs": runs, "stations": [st[s] for s, _ in STATIONS]}
 
 
+def read_page(page, rid):
+    url = "https://www.hyresult.com/result/%s?tab=splits" % rid
+    page.goto(url, wait_until="networkidle", timeout=60000)
+    page.wait_for_timeout(2000)
+    text = page.inner_text("body")
+    print("  page title:", page.title()[:90])
+    return parse_splits(text), text
+
+
+def selftest():
+    """Read a known finished race (Gareth & Joshua, London 2026, 1:00:11) to prove hyresult can be read."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(); page = b.new_page()
+        res, text = read_page(page, "LR3MS4JI5DE80D")
+        b.close()
+    if res and res["time"] == "01:00:11":
+        print("SELF-TEST PASSED: read 1:00:11 with splits", res["runs"], res["stations"]); return 0
+    print("SELF-TEST FAILED. Start of page text:\n", text[:1500]); return 1
+
+
 def started(entry, now):
     return now >= dt.datetime.fromisoformat(entry["t"]).replace(tzinfo=dt.timezone.utc)
 
 
 def main():
+    if "--selftest" in sys.argv:
+        return selftest()
     cfg = json.loads((SITE / "london.json").read_text())
     now = dt.datetime.now(dt.timezone.utc)
     end = dt.datetime.fromisoformat(cfg["end"].replace("Z", "+00:00"))
@@ -73,12 +96,9 @@ def main():
         browser = p.chromium.launch()
         page = browser.new_page()
         for e in todo:
-            url = "https://www.hyresult.com/result/%s?tab=splits" % e["id"]
-            print("Checking", e["n"], url)
+            print("Checking", e["n"], e["id"])
             try:
-                page.goto(url, wait_until="networkidle", timeout=60000)
-                page.wait_for_timeout(2000)
-                res = parse_splits(page.inner_text("body"))
+                res, _ = read_page(page, e["id"])
             except Exception as exc:  # keep going with the others
                 print("  failed:", exc); res = None
             if res:
