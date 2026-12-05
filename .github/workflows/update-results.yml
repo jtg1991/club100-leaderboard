@@ -1,10 +1,10 @@
 name: Update race results
 
 on:
-  schedule:
-    # Every 15 minutes from 07:00 to 23:45 UK time (GitHub uses UTC; UK is UTC in winter).
-    # The script exits straight away when no event in site/london.json is running.
-    - cron: "*/15 7-23 * * *"
+  # Schedule paused: hyresult blocks requests from GitHub's servers (403), so the
+  # timed run cannot read results. Re-enable only with a source that allows it.
+  # schedule:
+  #   - cron: "*/15 7-23 * * *"
   workflow_dispatch:
     inputs:
       force:
